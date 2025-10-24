@@ -9,6 +9,7 @@ const xss = require("xss-clean");
 require("dotenv").config();
 
 const { connectDB } = require("./config/database");
+const { autoSeed } = require("./utils/autoSeed");
 const errorHandler = require("./middleware/errorHandler");
 const notFound = require("./middleware/notFound");
 
@@ -22,8 +23,18 @@ const adminRoutes = require("./routes/admin");
 
 const app = express();
 
-// Connect to database
-connectDB();
+// Connect to database and auto-seed
+const initializeApp = async () => {
+    try {
+        await connectDB();
+        await autoSeed();
+    } catch (error) {
+        console.error("❌ App initialization error:", error.message);
+        process.exit(1);
+    }
+};
+
+initializeApp();
 
 // Security middleware
 app.use(helmet());
