@@ -1,0 +1,37 @@
+# Render Configuration
+# This file is used by Render.com for deployment
+
+# Build command
+buildCommand: npm install
+
+# Start command
+startCommand: npm start
+
+# Environment
+NODE_ENV=production
+
+# Health check endpoint
+healthCheckPath: /health
+
+# Auto-deploy from main branch
+autoDeploy: true
+
+# Build settings
+buildFilter:
+  paths:
+    - Backend/**
+
+# Environment variables (set these in Render dashboard)
+# MONGODB_URI=mongodb+srv://username:password@cluster.mongodb.net/mankefor-cosmetic?retryWrites=true&w=majority
+# JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
+# JWT_EXPIRE=7d
+# JWT_REFRESH_SECRET=your-super-secret-refresh-key-change-this-in-production
+# JWT_REFRESH_EXPIRE=30d
+# EMAIL_HOST=smtp.gmail.com
+# EMAIL_PORT=587
+# EMAIL_USER=your-email@gmail.com
+# EMAIL_PASS=your-app-password
+# EMAIL_FROM=noreply@mankeforcosmetic.com
+# CORS_ORIGIN=https://your-frontend-domain.com
+# ADMIN_EMAIL=admin@mankeforcosmetic.com
+# ADMIN_PASSWORD=admin123!@#
