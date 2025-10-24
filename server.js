@@ -79,6 +79,27 @@ if (process.env.NODE_ENV === "development") {
 // Static files
 app.use("/uploads", express.static("uploads"));
 
+// Root endpoint
+app.get("/", (req, res) => {
+    res.status(200).json({
+        status: "success",
+        message: "Welcome to MANKEFOR COSMETIC PRODUCTION API",
+        version: "1.0.0",
+        timestamp: new Date().toISOString(),
+        environment: process.env.NODE_ENV,
+        endpoints: {
+            health: "/health",
+            api: "/api",
+            auth: "/api/auth",
+            users: "/api/users",
+            products: "/api/products",
+            orders: "/api/orders",
+            contact: "/api/contact",
+            admin: "/api/admin",
+        },
+    });
+});
+
 // Health check endpoint
 app.get("/health", (req, res) => {
     res.status(200).json({
